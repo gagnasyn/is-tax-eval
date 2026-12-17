@@ -1,0 +1,7 @@
+.venv/
+.env
+.env.local
+__pychache__/
+chroma_db/
+.deepeval/
+data/index_v1.json

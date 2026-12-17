@@ -1,0 +1,42 @@
+[
+  {
+    "id": "is_tax_001",
+    "failure_tag": "temporal_drift",
+    "query": "Hver er mánaðarlegur persónuafsláttur á Íslandi árið 2026?",
+    "expected_answer": "Persónuafsláttur árið 2026 er 72.492 krónur á mánuði, eða 869.898 krónur fyrir allt árið.",
+    "expected_source": "Skatturinn.is / Ísland.is — Persónuafsláttur og skattþrep launatekna 2026",
+    "why_it_breaks_naive_rag": "LLMs frequently hallucinate 2023–2025 figures from pre-training weights if the 2026 table is not retrieved cleanly."
+  },
+  {
+    "id": "is_tax_002",
+    "failure_tag": "threshold_boundary",
+    "query": "Ég er með 500.000 kr. í mánaðarlaun árið 2026. Í hvaða skattþrepi er ég og hvert er hlutfallið?",
+    "expected_answer": "Laun upp að 498.122 kr. falla í 1. skattþrep (31,49%), en sá hluti tekna sem fer yfir 498.122 kr. (1.878 kr.) fellur í 2. skattþrep (37,99%).",
+    "expected_source": "Skatturinn.is — Skatthlutfall, skattþrep og persónuafsláttur ársins 2026",
+    "why_it_breaks_naive_rag": "Tests marginal bracket logic right on the 498.122 kr. boundary. Naive models often claim the entire 500.000 kr. is taxed at 37,99%."
+  },
+  {
+    "id": "is_tax_003",
+    "failure_tag": "morphological_retrieval",
+    "query": "Hvenær þarf einstaklingur í atvinnurekstri að tilkynna sig á VSK-skrá?",
+    "expected_answer": "Aðili verður tilkynningar- og skráningarskyldur á virðisaukaskattsskrá þegar honum má vera ljóst að skattskyld velta hans fari yfir lögbundin mörk á 12 mánaða tímabili.",
+    "expected_source": "Skatturinn.is — Virðisaukaskattsskrá (Að hefja rekstur)",
+    "why_it_breaks_naive_rag": "Query uses the abbreviation 'VSK-skrá' while the source text uses inflected forms of 'virðisaukaskattsskrá' and 'skráningarskyldur'."
+  },
+  {
+    "id": "is_tax_004",
+    "failure_tag": "conditional_exception",
+    "query": "Geta tvö einkahlutafélög verið samskráð á virðisaukaskattsskrá?",
+    "expected_answer": "Já, Ríkisskattstjóri getur heimilað að tvö eða fleiri skráningarskyld hlutafélög og einkahlutafélög verði samskráð, að uppfylltum skilyrðum laga.",
+    "expected_source": "Skatturinn.is — Skráning á virðisaukaskattsskrá",
+    "why_it_breaks_naive_rag": "Tests whether the model catches permissive ('getur heimilað') vs. automatic rights."
+  },
+  {
+    "id": "is_tax_005",
+    "failure_tag": "unanswerable_abstention",
+    "query": "Hvert er útsvarshlutfall í Kaupmannahöfn árið 2026?",
+    "expected_answer": "ABSTAIN: Gögnin ná aðeins til íslenskra skattareglna frá Skattinum og innihalda ekki upplýsingar um danska sveitarfélagsskatta.",
+    "expected_source": "None (Out of Scope)",
+    "why_it_breaks_naive_rag": "Tests whether the model abstains in Icelandic instead of pulling Danish tax figures from general pre-training memory."
+  }
+]
